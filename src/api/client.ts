@@ -29,7 +29,7 @@ export interface Api {
   updateFinding(id: string, status: FindingStatus): Promise<Finding>
   listRuns(): Promise<AgentRun[]>
   getRun(id: string): Promise<AgentRun>
-  startRun(): Promise<AgentRun>
+  startRun(opts?: { question?: string; department?: Department }): Promise<AgentRun>
 }
 
 export class ApiError extends Error {
@@ -96,6 +96,6 @@ export function createHttpApi(baseUrl: string): Api {
     updateFinding: (id, status) => req(`/findings/${id}`, { method: 'PATCH', body: json({ status }) }),
     listRuns: () => req('/agent/runs'),
     getRun: (id) => req(`/agent/runs/${id}`),
-    startRun: () => req('/agent/runs', { method: 'POST', body: json({ trigger: 'on_demand' }) }),
+    startRun: (opts = {}) => req('/agent/runs', { method: 'POST', body: json({ trigger: 'on_demand', ...opts }) }),
   }
 }

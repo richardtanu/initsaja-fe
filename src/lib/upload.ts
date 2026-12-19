@@ -9,7 +9,7 @@ export const ACCEPTED_TYPES: Record<Department, string[]> = {
   marketing: ['.png', '.jpg', '.jpeg', '.webp'],
 }
 
-export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024 // GUESS: backend limit not decided
+export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024 // matches the backend default (MAX_UPLOAD_BYTES)
 
 export function validateFile(dept: Department, file: File): string | null {
   const ext = '.' + (file.name.split('.').pop() ?? '').toLowerCase()

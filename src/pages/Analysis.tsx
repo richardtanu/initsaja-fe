@@ -40,7 +40,7 @@ export function AnalysisPage() {
   const findings = useQuery({ queryKey: ['findings', filter], queryFn: () => api.listFindings(filter) })
 
   const start = useMutation({
-    mutationFn: api.startRun,
+    mutationFn: () => api.startRun(),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['runs'] }),
   })
   const setStatus = useMutation({

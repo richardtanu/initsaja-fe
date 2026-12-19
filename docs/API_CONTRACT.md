@@ -40,4 +40,4 @@ The storage bucket needs CORS that allows `PUT` from the web app's origin.
 - Token in `localStorage` vs an httpOnly session cookie (cookie is safer; needs CSRF handling).
 - Whether alerts are separate from findings (here, an alert is a finding with severity `warning` or `critical`).
 - Polling vs server-sent events for upload and run status.
-- Upload size limit (UI assumes 25 MB).
+- Upload size limit: 50 MB, matching the backend default.
