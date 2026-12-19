@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+/* Minimal styling for agent reports rendered from Markdown. */
+.prose-report h2 { @apply mb-2 text-lg font-semibold text-slate-900; }
+.prose-report h3 { @apply mt-4 mb-1 font-semibold text-slate-800; }
+.prose-report p { @apply my-2 text-slate-700; }
+.prose-report ul { @apply my-2 list-disc pl-5 text-slate-700; }
+.prose-report ol { @apply my-2 list-decimal pl-5 text-slate-700; }
+.prose-report li { @apply my-1; }
+.prose-report strong { @apply font-semibold text-slate-900; }
