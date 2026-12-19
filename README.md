@@ -13,6 +13,14 @@ npm test           # vitest
 npm run build      # type-check and build to dist/
 ```
 
+## Deploy to Vercel
+
+`vercel.json` sets the Vite build and sends every path to `index.html`, so links like
+`/departments/pos` load directly. Import this repo at https://vercel.com/new and keep the
+defaults. With no environment variables the deploy runs on the mock API (password `demo1234`).
+Once the Go backend is hosted, set `VITE_API_MODE=http` and `VITE_API_BASE_URL` to its
+public `/api/v1` URL in the Vercel project settings, then redeploy.
+
 ## Mock vs real backend
 
 By default the app uses an in-browser mock (`src/api/mock.ts`) so it works before
