@@ -3,7 +3,7 @@ import type { Metric } from '../api/types'
 const idr = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 })
 const num = new Intl.NumberFormat('id-ID')
 
-export function formatValue(value: number, unit?: Metric['unit']): string {
+export function formatValue(value: number, unit?: Metric['unit'] | string): string {
   switch (unit) {
     case 'IDR':
       if (Math.abs(value) >= 1_000_000) return `Rp ${(value / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`

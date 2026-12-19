@@ -32,7 +32,7 @@ export function createMockApi(opts: { latencyMs?: number } = {}): Api {
       if (!email.includes('@') || password !== MOCK_PASSWORD) {
         throw new ApiError(401, 'Wrong email or password')
       }
-      return { token: MOCK_TOKEN, user: { ...mockUser, email } }
+      return { token: MOCK_TOKEN, expiresAt: new Date(Date.now() + 86_400_000).toISOString(), user: { ...mockUser, email } }
     },
     async me() {
       requireAuth()
@@ -52,7 +52,8 @@ export function createMockApi(opts: { latencyMs?: number } = {}): Api {
     },
     async signUpload(req) {
       requireAuth()
-      const upload: Upload = { id: `upl_${++seq}`, ...req, status: 'pending', createdAt: new Date().toISOString() }
+      const now = new Date().toISOString()
+      const upload: Upload = { id: `upl_${++seq}`, userId: mockUser.id, ...req, status: 'pending', datasetIds: [], createdAt: now, updatedAt: now }
       uploads.push(upload)
       return wait({
         upload,
@@ -98,7 +99,7 @@ export function createMockApi(opts: { latencyMs?: number } = {}): Api {
     },
     async listRuns() {
       requireAuth()
-      return wait([...runs].sort((a, b) => b.startedAt.localeCompare(a.startedAt)))
+      return wait([...runs].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(({ report: _report, ...r }) => r))
     },
     async getRun(id) {
       requireAuth()
@@ -106,16 +107,28 @@ export function createMockApi(opts: { latencyMs?: number } = {}): Api {
       if (!r) throw new ApiError(404, 'Run not found')
       return wait(r)
     },
-    async startRun() {
+    async startRun(opts = {}) {
       requireAuth()
+      const now = new Date().toISOString()
       const run: AgentRun = {
         id: `run_${++seq}`,
+        requestedBy: mockUser.id,
         trigger: 'on_demand',
-        status: 'running',
+        status: 'queued',
         title: 'On-demand analysis',
-        startedAt: new Date().toISOString(),
+        ...opts,
+        datasetIds: [],
+        inputTokens: 0,
+        outputTokens: 0,
+        createdAt: now,
+        startedAt: null,
+        finishedAt: null,
         findingIds: [],
       }
+      setTimeout(() => {
+        run.status = 'running'
+        run.startedAt = new Date().toISOString()
+      }, 800)
       runs.push(run)
       setTimeout(() => {
         run.status = 'succeeded'

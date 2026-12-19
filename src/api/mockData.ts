@@ -9,7 +9,8 @@ export const mockUser: User = {
   email: 'owner@demo.initsaja.id',
   role: 'owner',
   departments: ['pos', 'operations', 'hr', 'finance', 'marketing'],
-  tenant: { id: 'ten_1', name: 'Toko Demo' },
+  createdAt: '2026-11-01T00:00:00Z',
+  tenant: { id: 'ten_1', name: 'Toko Demo', createdAt: '2026-11-01T00:00:00Z' },
 }
 
 const today = new Date('2026-12-19T08:00:00+07:00')
@@ -116,6 +117,7 @@ export const mockFindings: Finding[] = [
     suggestedAction: 'Pause the Bandung Instagram campaign and check whether the promo price was applied at the till.',
     status: 'open',
     createdAt: daysAgo(0),
+    updatedAt: daysAgo(0),
   },
   {
     id: 'fnd_2',
@@ -135,6 +137,7 @@ export const mockFindings: Finding[] = [
     suggestedAction: 'Reorder these three items today.',
     status: 'open',
     createdAt: daysAgo(0),
+    updatedAt: daysAgo(0),
   },
   {
     id: 'fnd_3',
@@ -153,6 +156,7 @@ export const mockFindings: Finding[] = [
     suggestedAction: 'Start hiring for the two open warehouse roles.',
     status: 'open',
     createdAt: daysAgo(1),
+    updatedAt: daysAgo(1),
   },
   {
     id: 'fnd_4',
@@ -170,13 +174,20 @@ export const mockFindings: Finding[] = [
     },
     status: 'acknowledged',
     createdAt: daysAgo(1),
+    updatedAt: daysAgo(1),
   },
 ]
 
 export const mockRuns: AgentRun[] = [
   {
     id: 'run_1',
+    requestedBy: null,
     trigger: 'scheduled',
+    datasetIds: [],
+    model: 'claude-opus-5-5',
+    inputTokens: 18_420,
+    outputTokens: 1_310,
+    createdAt: daysAgo(0),
     status: 'succeeded',
     title: 'Daily report',
     startedAt: daysAgo(0),
@@ -196,7 +207,13 @@ export const mockRuns: AgentRun[] = [
   },
   {
     id: 'run_2',
+    requestedBy: null,
     trigger: 'new_data',
+    datasetIds: ['ds_1'],
+    model: 'claude-opus-5-5',
+    inputTokens: 9_870,
+    outputTokens: 820,
+    createdAt: daysAgo(1),
     status: 'succeeded',
     title: 'Check after HR sheet upload',
     startedAt: daysAgo(1),
@@ -218,7 +235,10 @@ export const mockUploads: Upload[] = [
     contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     size: 84_211,
     status: 'parsed',
+    userId: 'usr_1',
+    datasetIds: ['ds_1'],
     createdAt: daysAgo(1),
+    updatedAt: daysAgo(1),
   },
   {
     id: 'upl_2',
@@ -227,6 +247,10 @@ export const mockUploads: Upload[] = [
     contentType: 'image/png',
     size: 412_009,
     status: 'needs_review',
+    error: 'Automatic screenshot extraction is not built yet.',
+    userId: 'usr_1',
+    datasetIds: [],
     createdAt: daysAgo(9),
+    updatedAt: daysAgo(9),
   },
 ]

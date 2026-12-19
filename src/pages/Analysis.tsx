@@ -128,7 +128,7 @@ export function AnalysisPage() {
                       <Pill tone={runTone[r.status]}>{r.status}</Pill>
                     </div>
                     <div className="text-xs text-slate-500">
-                      {triggerLabel[r.trigger]} · {formatDateTime(r.startedAt)}
+                      {triggerLabel[r.trigger]} · {formatDateTime(r.startedAt ?? r.createdAt)}
                     </div>
                   </Link>
                 </li>

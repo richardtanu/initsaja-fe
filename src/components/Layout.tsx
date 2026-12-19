@@ -12,7 +12,7 @@ export function Layout() {
       <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white p-4">
         <div className="mb-6 px-3">
           <div className="text-lg font-bold text-indigo-700">initsaja</div>
-          <div className="text-xs text-slate-500">{user?.tenant.name}</div>
+          <div className="text-xs text-slate-500">{user?.tenant?.name}</div>
         </div>
         <nav className="space-y-1">
           <NavLink to="/" end className={linkClass}>Home</NavLink>

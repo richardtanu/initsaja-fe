@@ -1,8 +1,6 @@
 // API contract the web app codes against.
 //
-// GUESS: the backend (richardtanu/initsaja-be) is being built in parallel and
-// has not published its API yet. Every shape below is our best guess from the
-// design doc and must be checked against the Go handlers once they exist.
+// Synced with the backend's contract (initsaja-be docs/api.md, 2026-12-19).
 // docs/API_CONTRACT.md lists the endpoints in one place.
 
 export const DEPARTMENTS = ['pos', 'operations', 'hr', 'finance', 'marketing'] as const
@@ -30,6 +28,7 @@ export type Role = 'owner' | 'admin' | 'department_head' | 'viewer'
 export interface Tenant {
   id: string
   name: string
+  createdAt: string
 }
 
 export interface User {
@@ -37,9 +36,11 @@ export interface User {
   name: string
   email: string
   role: Role
-  /** GUESS: department heads only see their own departments. */
+  /** Department heads and viewers see only these. Ignored for owner and admin. */
   departments: Department[]
-  tenant: Tenant
+  createdAt: string
+  /** Present on /me, login and signup. */
+  tenant?: Tenant
 }
 
 // ---- Auth ----------------------------------------------------------------
@@ -50,8 +51,9 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  /** GUESS: a bearer token (JWT). Could become an httpOnly cookie instead. */
+  /** Bearer JWT. */
   token: string
+  expiresAt: string
   user: User
 }
 
@@ -82,6 +84,7 @@ export interface DashboardSummary {
   aiSummary: string
   departments: DepartmentSummary[]
   openAlerts: number
+  latestRunId?: string
 }
 
 export interface SeriesPoint {
@@ -93,7 +96,7 @@ export interface DepartmentDetail {
   department: Department
   metrics: Metric[]
   /** Main trend chart for the department, e.g. daily revenue for POS. */
-  series: { key: string; label: string; unit?: Metric['unit']; points: SeriesPoint[] }
+  series: { key: string; label: string; unit?: Metric['unit'] | string; points: SeriesPoint[] }
 }
 
 // ---- Uploads (signed URLs) ------------------------------------------------
@@ -108,13 +111,18 @@ export type UploadStatus =
 
 export interface Upload {
   id: string
+  userId: string
   department: Department
   filename: string
   contentType: string
   size: number
   status: UploadStatus
+  /** Why it failed, or the note for needs_review. */
   error?: string
+  /** Datasets created from this file once parsed (one per sheet). */
+  datasetIds: string[]
   createdAt: string
+  updatedAt: string
 }
 
 export interface SignUploadRequest {
@@ -155,6 +163,7 @@ export interface Finding {
   suggestedAction?: string
   status: FindingStatus
   createdAt: string
+  updatedAt: string
 }
 
 export type RunTrigger = 'scheduled' | 'new_data' | 'on_demand'
@@ -162,13 +171,22 @@ export type RunStatus = 'queued' | 'running' | 'succeeded' | 'failed'
 
 export interface AgentRun {
   id: string
+  requestedBy: string | null
   trigger: RunTrigger
   status: RunStatus
   title: string
-  startedAt: string
-  finishedAt?: string
-  /** The written report, as Markdown. */
+  question?: string
+  department?: Department
+  datasetIds: string[]
+  /** The written report, as Markdown. Only on GET /agent/runs/{id}. */
   report?: string
+  model?: string
+  inputTokens: number
+  outputTokens: number
+  error?: string
+  createdAt: string
+  startedAt: string | null
+  finishedAt: string | null
   findingIds: string[]
 }
 
